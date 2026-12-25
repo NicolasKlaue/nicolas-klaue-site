@@ -28,7 +28,7 @@ export default function Contact({ number }: { number: string }) {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="font-display text-4xl md:text-7xl font-medium tracking-tight leading-[1.02] max-w-3xl mb-10"
         >
-          Let&apos;s turn your data into a system worth trusting.
+          Questions, ideas or a good data problem? Write to me.
         </motion.h2>
 
         <motion.div

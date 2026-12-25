@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Nicolás Klaue — Data Engineer & Analyst",
   description:
-    "Nicolás Klaue Ligués — Data Engineer & Analyst. Data pipelines, warehousing, machine learning, and BI/process-mining solutions across banking, pharma, and enterprise consulting.",
+    "Nicolás Klaue Ligués — Data Engineer & Analyst. Experience in data pipelines, warehousing, machine learning, BI and process mining across banking, pharma, and enterprise consulting.",
   openGraph: {
     title: "Nicolás Klaue — Data Engineer & Analyst",
     description:
