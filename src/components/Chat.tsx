@@ -9,7 +9,7 @@ type Message = {
 };
 
 const STARTER_PROMPTS = [
-  "What have you been working on at Kallysoft?",
+  "What did you work on at Celonis?",
   "Tell me about your data engineering skills.",
   "What's the story behind your LLM compute thesis?",
 ];

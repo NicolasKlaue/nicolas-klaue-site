@@ -67,9 +67,11 @@ export default function Journey() {
                   ))}
                 </ul>
 
-                <p className="font-mono text-xs text-muted/70">
-                  Tools — {job.tools}
-                </p>
+                {job.tools && (
+                  <p className="font-mono text-xs text-muted/70">
+                    Tools — {job.tools}
+                  </p>
+                )}
               </motion.div>
             ))}
           </div>

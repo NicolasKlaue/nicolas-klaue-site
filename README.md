@@ -19,7 +19,7 @@ It doubles as a practical exercise in agentic, AI-assisted development: the enti
 
 - **Hero** — name, role, and a one-line pitch pulled straight from the résumé.
 - **About** — dual-degree background (Computer Engineering + Business Analytics, Data Science mention, Cum Laude), key stats, education, and certifications.
-- **Career Journey** — an animated timeline through four roles: Kallysoft → Cleeven → Celonis → AKF Bank, each with real tools and quantified outcomes.
+- **Career Journey** — an animated timeline through five roles: Swisscom → Kallysoft → Cleeven → Celonis → AKF Bank, each with real tools and quantified outcomes.
 - **Capabilities** — skills grouped into Data Engineering, Machine Learning, Analytics & BI, and Platforms & Tools.
 - **Featured Work** — thesis projects (LLM compute optimization, bio-inspired KNN, a computer-vision smart-kitchen app) plus a link out to GitHub for the full portfolio.
 - **Digital Twin** *(the interesting part)* — a live chat widget where visitors can ask "Nicolás" about his experience, and get answers grounded in his actual résumé data, streamed in real time.

@@ -4,7 +4,7 @@ export const profile = {
   location: "Basel, Switzerland",
   email: "klaue.nico@gmail.com",
   github: "https://github.com/NicolasKlaue",
-  linkedin: "https://www.linkedin.com/in/nicolasklaue",
+  linkedin: "https://www.linkedin.com/in/nicol%C3%A1s-daniel-k/",
   resumeFile: "/Nicolas-Klaue-Resume.pdf",
   summary:
     "Data engineer and analyst with a dual honors background in Computer Engineering and Business Analytics/Data Science, and 4+ years delivering data pipelines, warehousing, and BI/process-mining solutions across banking, pharma, and enterprise consulting. Proven ability to turn messy operational data into reliable systems and clear, decision-ready insight.",
@@ -22,14 +22,22 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
+    role: "Business Consultant & Analyst, Customer Service",
+    company: "Swisscom",
+    location: "Olten",
+    period: "12.2026 — Present",
+    tools: "",
+    points: [],
+  },
+  {
     role: "ERP & Business Process Consultant",
     company: "Kallysoft",
     location: "Basel",
-    period: "09.2025 — Present",
+    period: "09.2025 — 2026",
     tools: "SQL, Application Language, C++, Python",
     points: [
-      "Designing data-driven ERP implementation and data-migration strategies for pharmaceutical and infrastructure clients, mapping business processes to scalable data models.",
-      "Partnering with stakeholders to translate operational data into system and reporting improvements, enhancing efficiency, compliance, and long-term scalability.",
+      "Designed data-driven ERP implementation and data-migration strategies for pharmaceutical and infrastructure clients, mapping business processes to scalable data models.",
+      "Partnered with stakeholders to translate operational data into system and reporting improvements, enhancing efficiency, compliance, and long-term scalability.",
     ],
   },
   {

@@ -11,7 +11,7 @@ function buildBackground(): string {
   const expText = experience
     .map(
       (e) =>
-        `- ${e.role} at ${e.company} (${e.location}), ${e.period}. Tools: ${e.tools}. Highlights: ${e.points.join(" ")}`
+        `- ${e.role} at ${e.company} (${e.location}), ${e.period}.${e.tools && ` Tools: ${e.tools}.`}${e.points.length ? ` Highlights: ${e.points.join(" ")}` : ""}`
     )
     .join("\n");
 
