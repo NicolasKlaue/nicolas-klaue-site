@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import type { CSSProperties } from "react";
 import { profile } from "@/lib/data";
 
 export default function Hero({ chat }: { chat: boolean }) {
@@ -14,40 +12,32 @@ export default function Hero({ chat }: { chat: boolean }) {
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-line to-transparent" />
 
       <div className="relative mx-auto max-w-6xl w-full px-6 md:px-10 pt-32 pb-20">
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="font-mono text-xs md:text-sm tracking-[0.3em] uppercase text-accent mb-6"
+        <p
+          style={{ "--rise": "12px", animationDuration: "0.6s" } as CSSProperties}
+          className="rise font-mono text-xs md:text-sm tracking-[0.3em] uppercase text-accent mb-6"
         >
           {profile.role} · {profile.location}
-        </motion.p>
+        </p>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="font-display text-[13vw] leading-[0.95] md:text-[6.5rem] md:leading-[0.95] font-medium tracking-tight text-paper"
+        <h1
+          style={{ "--rise": "16px", animationDuration: "0.7s", animationDelay: "0.1s" } as CSSProperties}
+          className="rise font-display text-[13vw] leading-[0.95] md:text-[6.5rem] md:leading-[0.95] font-medium tracking-tight text-paper"
         >
           Nicolás
           <br />
           <span className="text-gradient">Klaue Ligués</span>
-        </motion.h1>
+        </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.25 }}
-          className="mt-8 max-w-2xl text-base md:text-lg text-muted leading-relaxed"
+        <p
+          style={{ "--rise": "16px", animationDuration: "0.7s", animationDelay: "0.25s" } as CSSProperties}
+          className="rise mt-8 max-w-2xl text-base md:text-lg text-muted leading-relaxed"
         >
           {profile.summary}
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.4 }}
-          className="mt-10 flex flex-wrap items-center gap-4"
+        <div
+          style={{ "--rise": "16px", animationDuration: "0.7s", animationDelay: "0.4s" } as CSSProperties}
+          className="rise mt-10 flex flex-wrap items-center gap-4"
         >
           {chat && (
             <a
@@ -78,32 +68,28 @@ export default function Hero({ chat }: { chat: boolean }) {
           >
             GitHub ↗
           </a>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.7 }}
-          className="mt-20 flex flex-wrap gap-x-10 gap-y-4 font-mono text-xs text-muted uppercase tracking-wider"
+        <div
+          style={{ "--rise": "0px", animationDuration: "1s", animationDelay: "0.7s" } as CSSProperties}
+          className="rise mt-20 flex flex-wrap gap-x-10 gap-y-4 font-mono text-xs text-muted uppercase tracking-wider"
         >
           <span>4+ Years Experience</span>
           <span className="text-line">/</span>
           <span>Banking · Pharma · Consulting</span>
           <span className="text-line">/</span>
           <span>Data Engineering &amp; ML</span>
-        </motion.div>
+        </div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1 }}
+      <div
+        style={{ "--rise": "0px", animationDuration: "1s", animationDelay: "1s" } as CSSProperties}
         aria-hidden
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden [@media(min-width:48rem)_and_(min-height:50rem)]:flex flex-col items-center gap-2 text-muted"
+        className="rise absolute bottom-8 left-1/2 -translate-x-1/2 hidden [@media(min-width:48rem)_and_(min-height:50rem)]:flex flex-col items-center gap-2 text-muted"
       >
         <span className="font-mono text-[10px] uppercase tracking-[0.3em]">Scroll</span>
         <span className="block h-10 w-px bg-gradient-to-b from-accent to-transparent" />
-      </motion.div>
+      </div>
     </section>
   );
 }
