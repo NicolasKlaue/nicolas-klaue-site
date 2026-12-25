@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { profile } from "@/lib/data";
 
-export default function Hero() {
+export default function Hero({ chat }: { chat: boolean }) {
   return (
     <section
       id="top"
@@ -31,7 +31,7 @@ export default function Hero() {
         >
           Nicolás
           <br />
-          <span className="text-gradient">Klaué Ligués</span>
+          <span className="text-gradient">Klaue Ligués</span>
         </motion.h1>
 
         <motion.p
@@ -49,12 +49,14 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.4 }}
           className="mt-10 flex flex-wrap items-center gap-4"
         >
-          <a
-            href="#twin"
-            className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-ink hover:bg-paper transition-colors"
-          >
-            Chat with my digital twin
-          </a>
+          {chat && (
+            <a
+              href="#twin"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-ink hover:bg-paper transition-colors"
+            >
+              Chat with my digital twin
+            </a>
+          )}
           <a
             href="#contact"
             className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-sm font-medium text-paper hover:border-accent hover:text-accent transition-colors"
@@ -96,7 +98,8 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted"
+        aria-hidden
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden [@media(min-width:48rem)_and_(min-height:50rem)]:flex flex-col items-center gap-2 text-muted"
       >
         <span className="font-mono text-[10px] uppercase tracking-[0.3em]">Scroll</span>
         <span className="block h-10 w-px bg-gradient-to-b from-accent to-transparent" />

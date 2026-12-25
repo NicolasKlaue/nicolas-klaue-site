@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { profile } from "@/lib/data";
 
-const links = [
+const allLinks = [
   { href: "#about", label: "About" },
   { href: "#journey", label: "Journey" },
   { href: "#skills", label: "Skills" },
@@ -12,7 +12,8 @@ const links = [
   { href: "#contact", label: "Contact" },
 ];
 
-export default function Nav() {
+export default function Nav({ chat }: { chat: boolean }) {
+  const links = allLinks.filter((l) => chat || l.href !== "#twin");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -34,7 +35,7 @@ export default function Nav() {
           href="#top"
           className="font-display text-sm tracking-[0.2em] uppercase text-paper hover:text-accent transition-colors"
         >
-          N. Klaué
+          N. Klaue
         </a>
 
         <ul className="hidden md:flex items-center gap-8">
@@ -61,8 +62,8 @@ export default function Nav() {
 
         <button
           onClick={() => setOpen((v) => !v)}
-          className="md:hidden text-paper text-sm font-mono"
-          aria-label="Toggle menu"
+          className="md:hidden -mr-3 p-3 text-paper text-sm font-mono"
+          aria-expanded={open}
         >
           {open ? "Close" : "Menu"}
         </button>

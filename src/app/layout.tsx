@@ -23,7 +23,6 @@ export const metadata: Metadata = {
   title: "Nicolás Klaue — Data Engineer & Analyst",
   description:
     "Nicolás Klaue Ligués — Data Engineer & Analyst. Data pipelines, warehousing, machine learning, and BI/process-mining solutions across banking, pharma, and enterprise consulting.",
-  metadataBase: new URL("https://nicolasklaue.dev"),
   openGraph: {
     title: "Nicolás Klaue — Data Engineer & Analyst",
     description:
@@ -40,9 +39,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full scroll-smooth antialiased`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full motion-safe:scroll-smooth antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-ink text-paper">{children}</body>
+      <body className="min-h-full flex flex-col bg-ink text-paper">
+        {/* The sections fade in with JavaScript; without it they would stay invisible. */}
+        <noscript>
+          <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+        {children}
+      </body>
     </html>
   );
 }

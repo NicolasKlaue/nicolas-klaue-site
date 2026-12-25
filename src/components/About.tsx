@@ -47,8 +47,8 @@ export default function About() {
               stakeholders to translate a dataset into a decision.
             </p>
             <p className="text-muted leading-relaxed text-base md:text-lg">
-              Over the past four years I&apos;ve taken that approach from a banking
-              trading floor to pharmaceutical packaging lines to enterprise process
+              Over the past four years I&apos;ve taken that approach from a bank to
+              pharmaceutical packaging lines to enterprise process
               mining — always chasing the same outcome: messy operational data
               turned into reliable systems and clear, decision-ready insight.
             </p>

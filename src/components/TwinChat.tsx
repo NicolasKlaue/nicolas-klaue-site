@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Chat from "./Chat";
 
-export default function TwinChat() {
+export default function TwinChat({ model }: { model: string }) {
   return (
     <section id="twin" className="relative py-28 md:py-36 border-t border-line bg-ink-2/40">
       <div className="mx-auto max-w-6xl px-6 md:px-10">
@@ -20,7 +20,7 @@ export default function TwinChat() {
           </span>
         </motion.div>
 
-        <div className="grid md:grid-cols-12 gap-12 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -32,13 +32,17 @@ export default function TwinChat() {
               Skip the form. <span className="text-muted">Just ask.</span>
             </h2>
             <p className="text-muted leading-relaxed text-base md:text-lg mb-6">
-              I built an AI version of myself, trained on my actual career
+              I built an AI version of myself, working from my actual career
               background — the roles, the projects, the metrics. Ask it about
               my experience at Celonis, the KNN thesis, or what tools I reach
               for on a data pipeline. It answers as me, in real time.
             </p>
-            <p className="text-xs font-mono text-muted/70 uppercase tracking-wider">
-              Powered by openai/gpt-oss-20b · streamed live
+            <p className="text-sm text-muted leading-relaxed mb-6">
+              It&apos;s an AI, so it can get things wrong. Messages go to OpenRouter and
+              the provider of the model: please don&apos;t send anything private.
+            </p>
+            <p className="text-xs font-mono text-muted uppercase tracking-wider break-words">
+              Powered by {model}
             </p>
           </motion.div>
 

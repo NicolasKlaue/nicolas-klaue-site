@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { profile } from "@/lib/data";
 
-export default function Contact() {
+export default function Contact({ number }: { number: string }) {
   return (
     <section id="contact" className="relative py-28 md:py-40 border-t border-line overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(255,92,43,0.12),transparent)]" />
@@ -17,7 +17,7 @@ export default function Contact() {
         >
           <span className="h-px w-10 bg-accent" />
           <span className="font-mono text-xs uppercase tracking-[0.3em] text-accent">
-            06 · Contact
+            {number} · Contact
           </span>
         </motion.div>
 

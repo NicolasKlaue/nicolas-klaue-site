@@ -51,7 +51,7 @@ export default function Chat() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          messages: history.map((m) => ({ role: m.role, content: m.content })),
+          messages: history.slice(-20).map((m) => ({ role: m.role, content: m.content })),
         }),
         signal: controller.signal,
       });
@@ -69,8 +69,9 @@ export default function Chat() {
         const { done, value } = await reader.read();
         if (done) break;
         acc += decoder.decode(value, { stream: true });
+        const text = acc;
         setMessages((prev) =>
-          prev.map((m) => (m.id === assistantId ? { ...m, content: acc } : m))
+          prev.map((m) => (m.id === assistantId ? { ...m, content: text } : m))
         );
       }
 
@@ -113,7 +114,7 @@ export default function Chat() {
           <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-400 border-2 border-ink-3" />
         </div>
         <div className="min-w-0">
-          <p className="text-sm font-medium text-paper leading-tight">Nicolás's Digital Twin</p>
+          <p className="text-sm font-medium text-paper leading-tight">Nicolás&apos;s Digital Twin</p>
           <p className="text-xs text-muted font-mono leading-tight">
             {isStreaming ? "typing…" : "online"}
           </p>
@@ -122,6 +123,9 @@ export default function Chat() {
 
       <div
         ref={scrollRef}
+        role="log"
+        aria-label="Chat messages"
+        tabIndex={0}
         className="flex flex-col gap-3 px-4 py-5 h-[440px] md:h-[480px] overflow-y-auto"
       >
         {messages.map((m) => (
@@ -183,9 +187,11 @@ export default function Chat() {
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
+          aria-label="Your message"
+          maxLength={2000}
           placeholder="Message Nicolás's digital twin…"
           disabled={isStreaming}
-          className="flex-1 bg-transparent px-3 py-2 text-sm text-paper placeholder:text-muted focus:outline-none disabled:opacity-50"
+          className="min-w-0 flex-1 bg-transparent px-3 py-2 text-sm text-paper placeholder:text-muted rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50"
         />
         <button
           type="submit"

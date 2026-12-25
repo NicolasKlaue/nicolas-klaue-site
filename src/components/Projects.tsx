@@ -81,7 +81,7 @@ export default function Projects() {
           href={profile.github}
           target="_blank"
           rel="noreferrer"
-          className="group relative flex items-center justify-between rounded-2xl border border-dashed border-line p-8 hover:border-accent hover:bg-ink-2 transition-all"
+          className="group relative flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between rounded-2xl border border-dashed border-line p-8 hover:border-accent hover:bg-ink-2 transition-all"
         >
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-muted mb-2">
@@ -91,7 +91,7 @@ export default function Projects() {
               More case studies landing soon — full write-ups in progress.
             </p>
           </div>
-          <span className="font-mono text-sm text-accent shrink-0 ml-6 group-hover:translate-x-1 transition-transform">
+          <span className="font-mono text-sm text-accent break-all group-hover:translate-x-1 transition-transform">
             github.com/NicolasKlaue ↗
           </span>
         </motion.a>

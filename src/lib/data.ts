@@ -96,7 +96,7 @@ export const projects: Project[] = [
     subtitle: "Business Analytics Thesis — 9.8/10, Cum Laude",
     description:
       "Applied boid flight-formation logic to optimize the K-Nearest Neighbors algorithm for large datasets.",
-    metric: "80% faster execution",
+    metric: "Up to 80% faster",
   },
   {
     title: "Smart Kitchen App",
